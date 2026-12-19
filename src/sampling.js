@@ -34,13 +34,13 @@ function weighted_sample(items) {
 
 // weighted sample of dice items
 function dice_sample(data, settings, sampling_args) {
-    const items = data.dice[settings.dice]
-
-    // ff rate
-    var ff_sample = sampling_args.person.is_f && Math.random() < settings.ff_rate;
+    // get items from dice
+    const dice = data.dice[settings.dice];
+    const ff_sample = sampling_args.person.is_f && Math.random() < settings.ff_rate; // apply ff rate
+    const items = dice.both.concat(sampling_args.person.is_f ? (ff_sample ? dice.m : dice.f) : dice.m);
 
     // sample dice
-    var d_sample = weighted_sample(items);
+    const d_sample = weighted_sample(items);
     var text = d_sample.text;
     if (typeof text !== "string") {
         text = sampling_args.person.is_f ? (ff_sample ? text.m : text.f) : text.m;
